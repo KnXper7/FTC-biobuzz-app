@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>2026 Biobuzz Team Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">2026 SCORING</p>
+                <h1>Biobuzz Team Tracker</h1>
+            </div>
+            <button class="secondary-button" id="clearAll" type="button">Clear all</button>
+        </header>
+
+        <section class="team-summary" aria-label="Individual team tracking">
+            <div class="team-section-heading">
+                <div>
+                    <p class="eyebrow">TEAM TRACKING</p>
+                    <h2>Teams</h2>
+                </div>
+                <span id="teamCount">0 teams</span>
+            </div>
+            <p class="team-summary-note">Each named team has its own stats. Unnamed matches stay grouped by alliance.</p>
+            <div class="team-cards" id="teamCards">
+                <div class="team-empty">Add a team name when recording a match to track that team individually.</div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <form class="scorecard" id="matchForm">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MATCH ENTRY</p>
+                        <h2>New match</h2>
+                    </div>
+                    <div class="match-number">
+                        <label for="matchNumber">Match</label>
+                        <input id="matchNumber" name="matchNumber" type="number" min="1" value="1" required>
+                    </div>
+                </div>
+
+                <fieldset class="team-fields">
+                    <legend>Team</legend>
+                    <div class="team-input-row">
+                        <div class="team-toggle" aria-label="Choose team category">
+                            <label class="red-option">
+                                <input type="radio" name="team" value="red" checked>
+                                <span>Red</span>
+                            </label>
+                            <label class="blue-option">
+                                <input type="radio" name="team" value="blue">
+                                <span>Blue</span>
+                            </label>
+                        </div>
+                        <label class="team-name-field" for="teamName">
+                            <span>Team name <small>Optional</small></span>
+                            <input id="teamName" name="teamName" type="text" maxlength="60" placeholder="Enter a team name" list="teamNameOptions">
+                            <datalist id="teamNameOptions"></datalist>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Match result</legend>
+                    <div class="result-toggle" id="resultToggle">
+                        <label><input type="radio" name="result" value="win" checked><span>Win</span></label>
+                        <label><input type="radio" name="result" value="tie"><span>Tie</span></label>
+                        <label><input type="radio" name="result" value="loss"><span>Loss</span></label>
+                    </div>
+                </fieldset>
+
+                <details class="score-section">
+                    <summary>Autonomous <span>Optional scoring details</span></summary>
+                    <div class="score-grid">
+                        <label class="score-control">
+                            <span><b>Leave</b><small>3 points</small></span>
+                            <input type="number" name="leave" min="0" max="1" value="0" data-points="3">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Park</b><small>5 points</small></span>
+                            <input type="number" name="autoPark" min="0" max="1" value="0" data-points="5">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Hive TIP</b><small>20 points</small></span>
+                            <input type="number" name="autoHive" min="0" value="0" data-points="20">
+                        </label>
+                    </div>
+                </details>
+
+                <details class="score-section">
+                    <summary>Teleop <span>Optional scoring details</span></summary>
+                    <div class="score-grid">
+                        <label class="score-control">
+                            <span><b>Park</b><small>5 points</small></span>
+                            <input type="number" name="telePark" min="0" max="1" value="0" data-points="5">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Hive TIP</b><small>20 points</small></span>
+                            <input type="number" name="teleHive" min="0" value="0" data-points="20">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Pollen in cell</b><small>2 points each</small></span>
+                            <input type="number" name="cell" min="0" value="0" data-points="2">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Bottom Nectar Bonus</b><small>5 points</small></span>
+                            <input type="number" name="nectarBonus" min="0" value="0" data-points="5">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Pollen in owned flower</b><small>2 points each</small></span>
+                            <input type="number" name="flower" min="0" value="0" data-points="2">
+                        </label>
+                        <label class="score-control">
+                            <span><b>Pollen in garden</b><small>1 point each</small></span>
+                            <input type="number" name="garden" min="0" value="0" data-points="1">
+                        </label>
+                    </div>
+                </details>
+
+                <details class="score-section">
+                    <summary>Ranking points <span>Optional bonuses</span></summary>
+                    <div class="rp-grid">
+                        <label class="check-control">
+                            <input type="checkbox" name="swarm">
+                            <span><b>Swarm RP</b><small>Leave + Park</small></span>
+                        </label>
+                        <label class="check-control">
+                            <input type="checkbox" name="pollinator1">
+                            <span><b>Pollinator 1</b><small>1 RP</small></span>
+                        </label>
+                        <label class="check-control">
+                            <input type="checkbox" name="pollinator2">
+                            <span><b>Pollinator 2</b><small>1 RP</small></span>
+                        </label>
+                    </div>
+                </details>
+
+                <div class="form-footer">
+                    <div class="live-total">
+                        <span>Match score</span>
+                        <strong id="liveMatchPoints" aria-live="polite">0</strong>
+                    </div>
+                    <div class="live-total">
+                        <span>Ranking points</span>
+                        <strong id="liveRankingPoints">0</strong>
+                    </div>
+                    <button class="primary-button" type="submit">Save match</button>
+                </div>
+            </form>
+
+            <aside class="history-panel">
+                <div class="section-heading history-heading">
+                    <div>
+                        <p class="eyebrow">MATCH LOG</p>
+                        <h2>Results</h2>
+                    </div>
+                    <span id="historyCount">0 matches</span>
+                </div>
+                <div class="history-filters">
+                    <label for="teamFilter">Show</label>
+                    <select id="teamFilter" aria-label="Filter match history">
+                        <option value="all">All teams</option>
+                        <option value="unnamed:red">Unidentified · Red alliance</option>
+                        <option value="unnamed:blue">Unidentified · Blue alliance</option>
+                    </select>
+                </div>
+                <div id="matchHistory" class="match-history">
+                    <div class="empty-state">
+                        <div class="empty-icon">✦</div>
+                        <p>No matches yet</p>
+                        <span>Save a match to start tracking.</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
