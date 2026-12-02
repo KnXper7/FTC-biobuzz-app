@@ -1,0 +1,15 @@
+POINTS are MATCH points unless specified
+RP are Ranking Points
+
+Leave: 3 points - Auto
+Park: 5 points - Auto and Teleop
+Hive TIP: 20 points - Auto and Teleop
+Pollen/Nectar in cell: 2 points Teleop
+Botom Nectar Bonus: 5 points Teleop
+Pollen/Nectar in owned flower: 2 points Teleop
+Pollen/nectar in garden: 1 point Teleop 
+Combined Leave + Park points (Swarm RP): 1 RP
+Pollinator 1: 1 RP
+Pollinator 2: 1 RP
+Win: 3 RP
+Tie: 1 RP

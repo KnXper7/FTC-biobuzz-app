@@ -1,0 +1,10 @@
+{
+  "appId": "com.sparky384.biobuzztracker",
+  "appName": "2026 Biobuzz Team Tracker",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}
